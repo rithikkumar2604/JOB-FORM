@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Form</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            width: 350px;
+            padding: 20px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #0099ff;
+            color: white;
+            font-size: 16px;
+        }
+
+        #status {
+            margin-top: 15px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Job Application Form</h2>
+
+        <form id="jobForm">
+            <label>Name</label>
+            <input type="text" id="name" required>
+
+            <label>Number</label>
+            <input type="text" id="number" required>
+
+            <label>Gmail</label>
+            <input type="email" id="email" required>
+
+            <label>Qualification</label>
+            <input type="text" id="qualification" required>
+
+            <label>Location</label>
+            <input type="text" id="location" required>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <p id="status"></p>
+    </div>
+
+    <script>
+        document.getElementById("jobForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const data = {
+                name: document.getElementById("name").value,
+                number: document.getElementById("number").value,
+                email: document.getElementById("email").value,
+                qualification: document.getElementById("qualification").value,
+                location: document.getElementById("location").value
+            };
+
+            fetch("https://hook.eu1.make.com/2f85lktlc76djrx4qkgdgyf7cuinon3r", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(data)
+            })
+            .then(() => {
+                document.getElementById("status").textContent = "Submitted Successfully!";
+                document.getElementById("jobForm").reset();
+            })
+            .catch(() => {
+                document.getElementById("status").textContent = "Error submitting form.";
+                document.getElementById("status").style.color = "red";
+            });
+        });
+    </script>
+
+</body>
+</html>
